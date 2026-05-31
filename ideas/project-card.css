@@ -1,0 +1,45 @@
+body {
+    background-color: #0f1115;
+}
+
+.proj-cards-grid {
+    display: flex;
+    gap: 5rem;
+}
+
+.proj-card {
+    width: 20rem;
+    height: 30rem;
+    background: linear-gradient(90deg, #191919, #131313);
+    border-radius: 50px;
+    border-style: solid;
+}
+
+.feat-proj-img {
+    width: 20rem;
+    height: 60%;
+    border-radius: 45px;
+}
+
+.proj-text-sect {
+    padding: 0rem 2rem;
+}
+
+.proj-text-sect h4 {
+    font-size: 2rem;
+    margin-bottom: .2rem;
+}
+
+.proj-btn-wrapper {
+    margin-top: 2rem;
+}
+
+.project-btn {
+    text-decoration: none;
+    padding: .9rem;
+    background-color: var(--color-surface);
+    color: var(--color-accent);
+    border-color: var(--color-border);
+    border-radius: 500px;
+    border-style: solid;
+}

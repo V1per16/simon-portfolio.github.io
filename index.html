@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Simon's Portfolio</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        <div class="page-wrapper">
+            <aside class="sidebar">
+                <div class="sidebar-flex">
+                    <ul class="expanded-sidebar">
+                        <li><a href="index.html" class="sidebar_link"><img src="images/icons-white/icons8-home-100.png" alt="home icon" class="sidebar_icon">Home</a></li>
+                        <li><a href="projects.html" class="sidebar_link"><img src="images/icons-white/icons8-folder-100.png" alt="folder icon" class="sidebar_icon"> Projects</a></li>
+                        <li><a href="aboutme.html" class="sidebar_link"><img src="images/icons-white/icons8-account-100-2.png" alt="account icon" class="sidebar_icon"> About me</a></li>
+                        <li><a href="contact.html" class="sidebar_link"><img src="images/icons-white/icons8-mail-100-2.png" alt="contact icon" class="sidebar_icon"> Contact</a></li>
+                    </ul>
+
+                    <div class="collapsed-sidebar">
+                        <img src="images/icons-white/icons8-home-100.png" alt="home icon" class="sidebar_icon_collapsed">
+                        <img src="images/icons-white/icons8-folder-100.png" alt="folder icon" class="sidebar_icon_collapsed">
+                        <img src="images/icons-white/icons8-account-100-2.png" alt="account icon" class="sidebar_icon_collapsed">
+                        <img src="images/icons-white/icons8-mail-100-2.png" alt="contact icon" class="sidebar_icon_collapsed">
+                    </div>
+                </div>
+            </aside>
+
+            <nav class="mobile-view">
+                <div class="navbar">
+                    <img src="images/icons-white/icons8-home-100.png" alt="home icon" class="navbar_icon">
+                    <img src="images/icons-white/icons8-folder-100.png" alt="folder icon" class="navbar_icon">
+                    <img src="images/icons-white/icons8-account-100-2.png" alt="account icon" class="navbar_icon">
+                    <img src="images/icons-white/icons8-mail-100-2.png" alt="contact icon" class="navbar_icon">
+                </div>
+            </nav>
+
+            <main class="content">
+                <header>
+                    <div class="title-wrapper">
+                        <h1>Hey, I'm <span style="color: rgb(58, 117, 189);">Simon</span></h1>
+                        <h4>I build games, websites and apps with Python, HTML/CSS and Flutter</h4>
+                    </div>
+
+                    <div class="prog-lang-wrapper">
+                        <div class="prog-lang-tag">
+                            <p><img src="images/python.png" alt="python icon" style="vertical-align: middle;"> Python</p>
+                        </div>
+
+                        <div class="prog-lang-tag">
+                            <p><img src="images/html-5.png" alt="html icon" style="vertical-align: middle;"> HTML</p>
+                        </div>
+
+                        <div class="prog-lang-tag">
+                            <p><img src="images/java.png" alt="java icon" style="vertical-align: middle;"> Java</p>
+                        </div>
+                    </div>
+
+                    <a href="#projects-sect" class="arrow-down-wrapper">
+                        <i class="arrow-down"></i>
+                    </a>
+                    
+                    <div class="bg-code-image-sect">
+                        <img src="images/portfolio_vs_code_screenshot.png" alt="">
+                    </div>
+                </header>
+
+                <div class="projects-sect" id="projects-sect">
+                    <h2 id="feat-project-title">Featured Projects</h2>
+                    <div class="proj-cards-grid">
+                        <div class="proj-card">
+                            <div class="proj-img-wrapper">
+                                <img src="images/project-imgs/it-lightning-temp.png" alt="placeholder img" class="feat-proj-img">
+                            </div>
+                            <div class="proj-text-sect">
+                                <h4 class="title">Project 1</h4>
+                                <p>some text about the project <br>This is some lorem ipsum shit because I don't have any content for it.</p>
+                                <div class="proj-btn-wrapper">
+                                    <a href="" class="project-btn">View Project</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="proj-card">
+                            <div class="proj-img-wrapper">
+                                <img src="images/project-imgs/katharina-s-p-temp.png" alt="placeholder img" class="feat-proj-img">
+                            </div>
+                            <div class="proj-text-sect">
+                                <h4 class="title">Project 2</h4>
+                                <p>this text shouldnt be too long. Yeah, for this section I also don't have any content, so there is nothing here to show.</p>
+                                <div class="proj-btn-wrapper">
+                                    <a href="" class="project-btn">View Project</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills-sect">
+                    <h2 id="skillset-title">Skillset</h2>
+                    <ul class="skill-list">
+                        <li class="skill-card">
+                            <img src="images/html-5.png" alt="html icon">
+                            <p>HTML</p>
+                        </li>
+                        <li class="skill-card">
+                            <img src="images/css-3.png" alt="css icon">
+                            <p>CSS</p>
+                        </li>
+                        <li class="skill-card">
+                            <img src="images/icons-white/icons8-javascript-240.png" alt="security icon">
+                            <p>JS</p>
+                        </li>
+                        <li class="skill-card">
+                            <img src="images/java.png" alt="js icon">
+                            <p>Java</p>
+                        </li>
+                        <li class="skill-card">
+                            <img src="images/python.png" alt="html icon">
+                            <p>Python</p>
+                        </li>
+                        <li class="skill-card">
+                            <img src="images/icons-white/icons8-c-240.png" alt="cloud icon">
+                            <p>C++</p>
+                        </li>
+                        <li class="skill-card">
+                            <img src="images/icons-white/icons8-github-250.png" alt="security icon">
+                            <p>Github</p>
+                        </li>
+                        <li class="skill-card">
+                            <img src="images/icons-white/icons8-figma-240.png" alt="security icon">
+                            <p>Figma</p>
+                        </li>
+                        <li class="skill-card">
+                            <img src="images/icons-white/icons8-visual-studio-code-2019-240.png" alt="security icon">
+                            <p>VS Code</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- <div class="terminal-sect">
+                    <div class="close-btn-terminal"></div>
+                    <div class="min-btn-terminal"></div>
+                    <div class="max-btn-terminal"></div>
+                    <h4>Terminal</h4>
+                    <p>simon@portfolio:~$ <span id="terminal-status-title">status</span></p>
+                    <p>building: this portfolio</p>
+                    <p>learning: flutter</p>
+                    <p>planning: C++</p>
+                </div> -->
+
+                <footer>
+                    <p>© 2026 - Simon, Student Developer, 2007</p>
+                </footer>
+            </main>
+        </div>
+    </body>
+</html>
