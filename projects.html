@@ -3,62 +3,112 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Simon's Portfolio</title>
-        <link rel="stylesheet" href="css/style.css">
+        <title>Projects | Simon's Portfolio</title>
+        <meta name="description" content="Websites and other projects built by Simon.">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
     </head>
 
     <body>
         <div class="page-wrapper">
-            <aside class="sidebar">
-                <div class="sidebar-flex">
-                    <ul class="expanded-sidebar">
-                        <li><a href="index.html" class="sidebar_link"><img src="images/icons-white/icons8-home-100.png" alt="home icon" class="sidebar_icon">Home</a></li>
-                        <li><a href="projects.html" class="sidebar_link"><img src="images/icons-white/icons8-folder-100.png" alt="folder icon" class="sidebar_icon"> Projects</a></li>
-                        <li><a href="aboutme.html" class="sidebar_link"><img src="images/icons-white/icons8-account-100-2.png" alt="account icon" class="sidebar_icon"> About me</a></li>
-                        <li><a href="contact.html" class="sidebar_link"><img src="images/icons-white/icons8-mail-100-2.png" alt="contact icon" class="sidebar_icon"> Contact</a></li>
-                    </ul>
+            <nav class="sidebar" aria-label="Main">
+                <ul>
+                    <li><a href="index.html" class="sidebar_link"><img src="images/icons-white/home-100.svg" alt="" class="sidebar_icon"><span class="sidebar_label">Home</span></a></li>
+                    <li><a href="projects.html" class="sidebar_link" aria-current="page"><img src="images/icons-white/folder-filled-100.svg" alt="" class="sidebar_icon"><span class="sidebar_label">Projects</span></a></li>
+                    <li><a href="gallery.html" class="sidebar_link"><img src="images/icons-white/image-100.svg" alt="" class="sidebar_icon"><span class="sidebar_label">Gallery</span></a></li>
+                    <li><a href="aboutme.html" class="sidebar_link"><img src="images/icons-white/account-100.svg" alt="" class="sidebar_icon"><span class="sidebar_label">About me</span></a></li>
+                    <li><a href="contact.html" class="sidebar_link"><img src="images/icons-white/mail-100.svg" alt="" class="sidebar_icon"><span class="sidebar_label">Contact</span></a></li>
+                </ul>
+            </nav>
 
-                    <div class="collapsed-sidebar">
-                        <img src="images/icons-white/icons8-home-100.png" alt="home icon" class="sidebar_icon_collapsed">
-                        <img src="images/icons-white/icons8-folder-100.png" alt="folder icon" class="sidebar_icon_collapsed">
-                        <img src="images/icons-white/icons8-account-100-2.png" alt="account icon" class="sidebar_icon_collapsed">
-                        <img src="images/icons-white/icons8-mail-100-2.png" alt="contact icon" class="sidebar_icon_collapsed">
-                    </div>
-                </div>
-            </aside>
-
-            <nav class="mobile-view">
+            <nav class="mobile-view" aria-label="Main">
                 <div class="navbar">
-                    <img src="images/icons-white/icons8-home-100.png" alt="home icon" class="navbar_icon">
-                    <img src="images/icons-white/icons8-folder-100.png" alt="folder icon" class="navbar_icon">
-                    <img src="images/icons-white/icons8-account-100-2.png" alt="account icon" class="navbar_icon">
-                    <img src="images/icons-white/icons8-mail-100-2.png" alt="contact icon" class="navbar_icon">
+                    <a href="index.html" aria-label="Home"><img src="images/icons-white/home-100.svg" alt="" class="navbar_icon"></a>
+                    <a href="projects.html" aria-label="Projects" aria-current="page"><img src="images/icons-white/folder-filled-100.svg" alt="" class="navbar_icon"></a>
+                    <a href="gallery.html" aria-label="Gallery"><img src="images/icons-white/image-100.svg" alt="" class="navbar_icon"></a>
+                    <a href="aboutme.html" aria-label="About me"><img src="images/icons-white/account-100.svg" alt="" class="navbar_icon"></a>
+                    <a href="contact.html" aria-label="Contact"><img src="images/icons-white/mail-100.svg" alt="" class="navbar_icon"></a>
                 </div>
             </nav>
 
             <main class="content">
                 <header>
                     <div class="title-wrapper">
-                        <h1>My Projects</h1>
-                        <h4>I've created many projects over the years and here are some of them.</h4>
+                        <h1>My <span class="highlight">Projects</span></h1>
+                        <p class="subtitle">I've created many projects over the years and here are some of them.</p>
                     </div>
 
-                    <a href="#projects-sect" class="arrow-down-wrapper">
+                    <a href="#projects-sect" class="arrow-down-wrapper" aria-label="Scroll down">
                         <i class="arrow-down"></i>
                     </a>
-                </header>
-                
-                <div class="projects-sect">
-                    <div class="project-card">
-                        
+
+                    <div class="hero-screens hero-stack">
+                        <img src="images/project-imgs/katharina-sulzer-platz.jpg" alt="">
+                        <img src="images/project-imgs/it-lightning.jpg" alt="">
+                        <img src="images/project-imgs/gain-a-tempo.jpg" alt="">
                     </div>
-                </div>
+                </header>
+
+                <section class="projects-sect" id="projects-sect">
+                    <h2 class="section-title">All Projects</h2>
+                    <!-- To add a project: copy one proj-card block, put a 1280 x 808 screenshot
+                         in images/project-imgs/ and change the image, title, text and link. -->
+                    <div class="proj-cards-grid">
+                        <div class="proj-card">
+                            <div class="proj-img-wrapper">
+                                <img src="images/project-imgs/it-lightning.jpg" alt="Screenshot of the IT-Lightning website" class="feat-proj-img">
+                            </div>
+                            <div class="proj-text-sect">
+                                <h3 class="title">IT-Lightning</h3>
+                                <p>My web design business for small companies in and around Winterthur.</p>
+                                <div class="proj-btn-wrapper">
+                                    <a href="https://it-lightning.ch/" class="project-btn">View Project</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="proj-card">
+                            <div class="proj-img-wrapper">
+                                <img src="images/project-imgs/katharina-sulzer-platz.jpg" alt="Screenshot of the Katharina-Sulzer-Platz website" class="feat-proj-img">
+                            </div>
+                            <div class="proj-text-sect">
+                                <h3 class="title">Katharina-Sulzer-Platz</h3>
+                                <p>Website for a square in Winterthur: directions, shops and history in one place.</p>
+                                <div class="proj-btn-wrapper">
+                                    <a href="https://www.katharina-sulzer-platz.ch/" class="project-btn">View Project</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="proj-card">
+                            <div class="proj-img-wrapper">
+                                <img src="images/project-imgs/gain-a-tempo.jpg" alt="Screenshot of the Gain a Tempo website" class="feat-proj-img">
+                            </div>
+                            <div class="proj-text-sect">
+                                <h3 class="title">Gain a Tempo</h3>
+                                <p>Learn chess, solve puzzles and play against the computer.</p>
+                                <div class="proj-btn-wrapper">
+                                    <a href="https://gain-a-tempo.netlify.app/" class="project-btn">View Project</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="proj-card">
+                            <div class="proj-img-wrapper">
+                                <img src="images/project-imgs/wanderungen-schweiz.jpg" alt="Screenshot of the Wanderungen Schweiz website" class="feat-proj-img">
+                            </div>
+                            <div class="proj-text-sect">
+                                <h3 class="title">Wanderungen Schweiz</h3>
+                                <p>My hikes in Switzerland with distance, time and difficulty.</p>
+                                <div class="proj-btn-wrapper">
+                                    <a href="https://wanderungenschweiz.netlify.app/" class="project-btn">View Project</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
                 <footer>
-                    <p>© 2026 - Simon, Student Developer, 2007</p>
+                    <p>© 2026 - Simon, Student, Developer and Photographer, 2007</p>
                 </footer>
             </main>
         </div>

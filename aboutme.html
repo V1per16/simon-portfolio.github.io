@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>About me | Simon's Portfolio</title>
+        <meta name="description" content="About Simon, a student developer.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+
+    <body>
+        <div class="page-wrapper">
+            <nav class="sidebar" aria-label="Main">
+                <ul>
+                    <li><a href="index.html" class="sidebar_link"><img src="images/icons-white/home-100.svg" alt="" class="sidebar_icon"><span class="sidebar_label">Home</span></a></li>
+                    <li><a href="projects.html" class="sidebar_link"><img src="images/icons-white/folder-100.svg" alt="" class="sidebar_icon"><span class="sidebar_label">Projects</span></a></li>
+                    <li><a href="gallery.html" class="sidebar_link"><img src="images/icons-white/image-100.svg" alt="" class="sidebar_icon"><span class="sidebar_label">Gallery</span></a></li>
+                    <li><a href="aboutme.html" class="sidebar_link" aria-current="page"><img src="images/icons-white/account-filled-100.svg" alt="" class="sidebar_icon"><span class="sidebar_label">About me</span></a></li>
+                    <li><a href="contact.html" class="sidebar_link"><img src="images/icons-white/mail-100.svg" alt="" class="sidebar_icon"><span class="sidebar_label">Contact</span></a></li>
+                </ul>
+            </nav>
+
+            <nav class="mobile-view" aria-label="Main">
+                <div class="navbar">
+                    <a href="index.html" aria-label="Home"><img src="images/icons-white/home-100.svg" alt="" class="navbar_icon"></a>
+                    <a href="projects.html" aria-label="Projects"><img src="images/icons-white/folder-100.svg" alt="" class="navbar_icon"></a>
+                    <a href="gallery.html" aria-label="Gallery"><img src="images/icons-white/image-100.svg" alt="" class="navbar_icon"></a>
+                    <a href="aboutme.html" aria-label="About me" aria-current="page"><img src="images/icons-white/account-filled-100.svg" alt="" class="navbar_icon"></a>
+                    <a href="contact.html" aria-label="Contact"><img src="images/icons-white/mail-100.svg" alt="" class="navbar_icon"></a>
+                </div>
+            </nav>
+
+            <main class="content">
+                <header>
+                    <div class="title-wrapper">
+                        <h1>About <span class="highlight">me</span></h1>
+                        <p class="subtitle">I'm Simon, a student developer, currently in high school (Gymnasium). When I have an idea, I like to turn it into something you can click, play or use.</p>
+                    </div>
+
+                    <a href="#about-sect" class="arrow-down-wrapper" aria-label="Scroll down">
+                        <i class="arrow-down"></i>
+                    </a>
+
+                    <div class="hero-plane">
+                        <img src="images/edelweiss-a350.webp" alt="">
+                    </div>
+                </header>
+
+                <section class="about-sect" id="about-sect">
+                    <h2 class="section-title">What I Do</h2>
+                    <div class="info-cards-grid info-cards-two">
+                        <div class="info-card picture-card">
+                            <img src="images/project-imgs/gain-a-tempo.jpg" alt="">
+                            <h3>What I build</h3>
+                            <p>Websites, games and apps for the web, Android and Windows. Most of them are interactive, like my chess site Gain a Tempo.</p>
+                        </div>
+                        <div class="info-card picture-card">
+                            <img src="images/project-imgs/it-lightning.jpg" alt="">
+                            <h3>Websites for others</h3>
+                            <p>With IT-Lightning I make websites for small companies in and around Winterthur.</p>
+                        </div>
+                        <div class="info-card picture-card">
+                            <img src="images/gallery/thumbs/qatar-a350.jpg" alt="">
+                            <h3>What inspires me</h3>
+                            <p>Chess, planes, space and electronics often end up in my projects.</p>
+                        </div>
+                        <div class="info-card picture-card">
+                            <img src="images/gallery/thumbs/bird.jpg" alt="">
+                            <h3>Besides coding</h3>
+                            <p>I like photography, Muay Thai and hiking. Some of my photos are in the <a href="gallery.html">gallery</a>, and my hikes are on Wanderungen Schweiz.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="about-sect">
+                    <h2 class="section-title">Right Now</h2>
+                    <div class="info-cards-grid">
+                        <div class="info-card icon-card">
+                            <img src="images/icons-white/code-100.svg" alt="">
+                            <h3>Building</h3>
+                            <p>This portfolio</p>
+                        </div>
+                        <div class="info-card icon-card">
+                            <img src="images/icons-white/cube-100.svg" alt="">
+                            <h3>Learning</h3>
+                            <p>The Rubik's Cube</p>
+                        </div>
+                        <div class="info-card icon-card">
+                            <img src="images/icons-white/university-100.svg" alt="">
+                            <h3>Planning</h3>
+                            <p>University</p>
+                        </div>
+                    </div>
+                </section>
+
+                <footer>
+                    <p>© 2026 - Simon, Student, Developer and Photographer, 2007</p>
+                </footer>
+            </main>
+        </div>
+    </body>
+</html>
