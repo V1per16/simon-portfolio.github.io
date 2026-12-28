@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gallery | Simon's Portfolio</title>
+        <meta name="description" content="Photos taken by Simon.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+
+    <body>
+        <div class="page-wrapper">
+            <nav class="sidebar" aria-label="Main">
+                <div class="sidebar-flex">
+                    <ul class="expanded-sidebar">
+                        <li><a href="index.html" class="sidebar_link"><img src="images/icons-white/icons8-home-100.png" alt="" class="sidebar_icon"> Home</a></li>
+                        <li><a href="projects.html" class="sidebar_link"><img src="images/icons-white/icons8-folder-100.png" alt="" class="sidebar_icon"> Projects</a></li>
+                        <li><a href="gallery.html" class="sidebar_link" aria-current="page"><img src="images/icons-white/image-100.svg" alt="" class="sidebar_icon"> Gallery</a></li>
+                        <li><a href="aboutme.html" class="sidebar_link"><img src="images/icons-white/icons8-account-100-2.png" alt="" class="sidebar_icon"> About me</a></li>
+                        <li><a href="contact.html" class="sidebar_link"><img src="images/icons-white/icons8-mail-100-2.png" alt="" class="sidebar_icon"> Contact</a></li>
+                    </ul>
+
+                    <div class="collapsed-sidebar" aria-hidden="true">
+                        <img src="images/icons-white/icons8-home-100.png" alt="" class="sidebar_icon_collapsed">
+                        <img src="images/icons-white/icons8-folder-100.png" alt="" class="sidebar_icon_collapsed">
+                        <img src="images/icons-white/image-100.svg" alt="" class="sidebar_icon_collapsed">
+                        <img src="images/icons-white/icons8-account-100-2.png" alt="" class="sidebar_icon_collapsed">
+                        <img src="images/icons-white/icons8-mail-100-2.png" alt="" class="sidebar_icon_collapsed">
+                    </div>
+                </div>
+            </nav>
+
+            <nav class="mobile-view" aria-label="Main">
+                <div class="navbar">
+                    <a href="index.html" aria-label="Home"><img src="images/icons-white/icons8-home-100.png" alt="" class="navbar_icon"></a>
+                    <a href="projects.html" aria-label="Projects"><img src="images/icons-white/icons8-folder-100.png" alt="" class="navbar_icon"></a>
+                    <a href="gallery.html" aria-label="Gallery" aria-current="page"><img src="images/icons-white/image-100.svg" alt="" class="navbar_icon"></a>
+                    <a href="aboutme.html" aria-label="About me"><img src="images/icons-white/icons8-account-100-2.png" alt="" class="navbar_icon"></a>
+                    <a href="contact.html" aria-label="Contact"><img src="images/icons-white/icons8-mail-100-2.png" alt="" class="navbar_icon"></a>
+                </div>
+            </nav>
+
+            <main class="content">
+                <header class="header-short">
+                    <div class="title-wrapper">
+                        <h1>My <span class="highlight">Gallery</span></h1>
+                        <p class="subtitle">Some of the photos I've taken.</p>
+                    </div>
+                </header>
+
+                <section class="gallery-sect">
+                    <!-- To add a photo: put it in images/gallery/ and copy this line into the div below:
+                         <a href="images/gallery/NAME.jpg"><img src="images/gallery/NAME.jpg" alt="What the photo shows" loading="lazy"></a>
+                         Remove the location data from the photo first, because this site is public.
+                         The "coming soon" text disappears by itself. -->
+                    <div class="gallery">
+                    </div>
+                    <p class="gallery-empty">Photos are coming soon.</p>
+                </section>
+
+                <dialog class="photo-view" aria-label="Photo">
+                    <img src="" alt="">
+                    <button type="button" aria-label="Close" autofocus>&times;</button>
+                </dialog>
+
+                <footer>
+                    <p>© 2026 - Simon, Student Developer, 2007</p>
+                </footer>
+            </main>
+        </div>
+        <script src="js/gallery.js"></script>
+    </body>
+</html>

@@ -190,6 +190,8 @@ header {
 }
 
 .subtitle {
+    max-width: 42rem;
+    text-wrap: pretty;
     font-size: 1.2rem;
     font-weight: 700;
     color: var(--color-text-muted);
@@ -241,12 +243,13 @@ header {
 }
 
 .bg-code-image-sect img {
-    width: 45rem;
+    width: min(45rem, 55vw);
     border-radius: 20px;
 }
 
 .arrow-down-wrapper {
     position: absolute;
+    z-index: 1;
     bottom: 4rem;
     display: flex;
     justify-content: center;
@@ -264,6 +267,44 @@ header {
     height: 20px;
     transform: rotate(45deg);
     -webkit-transform: rotate(45deg);
+}
+
+/* Projects: three screenshots behind each other */
+
+.hero-stack {
+    width: min(46rem, 55vw);
+    aspect-ratio: 46 / 29;
+}
+
+.hero-stack img {
+    position: absolute;
+    width: 66%;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.hero-stack img:nth-child(1) { top: 0; right: 0; }
+.hero-stack img:nth-child(2) { top: 17%; right: 17%; }
+.hero-stack img:nth-child(3) { top: 34%; right: 34%; }
+
+/* About me: Rubik's Cube */
+
+.hero-cube {
+    position: absolute;
+    right: 8rem;
+    bottom: 3rem;
+    transform: rotate(-12deg);
+    opacity: 0.4;
+    transition: transform .5s ease-out, opacity .5s ease-out;
+}
+
+.hero-cube:hover {
+    transform: rotate(-6deg);
+    opacity: 0.6;
+}
+
+.hero-cube img {
+    display: block;
+    width: min(24rem, 36vw, 48vh);
 }
 
 /* Featured Projects */
@@ -425,6 +466,10 @@ header {
     gap: 2.5rem;
 }
 
+.info-cards-two {
+    grid-template-columns: repeat(2, 1fr);
+}
+
 .info-card {
     background: linear-gradient(10deg, #1f2d43, #2B3545);
     border-radius: 30px;
@@ -451,6 +496,83 @@ header {
 
 .info-card p {
     overflow-wrap: anywhere;
+}
+
+.info-card a {
+    color: var(--color-text-primary);
+}
+
+/* Gallery */
+
+.gallery-sect {
+    margin-right: 92px;
+}
+
+.gallery {
+    columns: 3 260px;
+    column-gap: 1.5rem;
+}
+
+.gallery a {
+    display: block;
+    margin-bottom: 1.5rem;
+    break-inside: avoid;
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    border-radius: 20px;
+    opacity: 0.85;
+    transition: opacity .3s ease-out;
+}
+
+.gallery a:hover img {
+    opacity: 1;
+}
+
+.gallery-empty {
+    color: #BDBDBD;
+}
+
+.gallery:has(a) + .gallery-empty {
+    display: none;
+}
+
+.photo-view {
+    margin: auto;
+    max-width: none;
+    max-height: none;
+    border: none;
+    background: none;
+    cursor: zoom-out;
+}
+
+.photo-view::backdrop {
+    background: rgba(8, 9, 12, 0.92);
+}
+
+.photo-view img {
+    display: block;
+    width: auto;
+    max-width: 92vw;
+    max-height: 92vh;
+    border-radius: 12px;
+}
+
+.photo-view button {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    border-radius: 50%;
+    background: rgba(151, 151, 151, 0.4);
+    color: #fff;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
 }
 
 /* Footer */
@@ -483,12 +605,12 @@ footer {
         padding-right: 2rem;
     }
 
-    .projects-sect, .skills-sect, .about-sect, .contact-sect {
+    .projects-sect, .skills-sect, .about-sect, .contact-sect, .gallery-sect {
         margin-right: 0;
         scroll-margin-top: 6rem;
     }
 
-    .bg-code-image-sect {
+    .bg-code-image-sect, .hero-cube {
         display: none;
     }
 }
@@ -530,7 +652,7 @@ footer {
         font-size: 0.8rem;
     }
 
-    .proj-cards-grid {
+    .proj-cards-grid, .info-cards-two {
         grid-template-columns: 1fr;
     }
 
