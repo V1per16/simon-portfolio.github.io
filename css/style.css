@@ -307,7 +307,7 @@ header {
 .hero-moon {
     position: absolute;
     right: 2rem;
-    bottom: 5vh;
+    bottom: 0;
     width: min(clamp(15rem, 100vw - 47rem, 41rem), 78vh);
 }
 
