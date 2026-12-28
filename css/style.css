@@ -316,7 +316,7 @@ header {
     content: "";
     position: absolute;
     inset: -15%;
-    background: radial-gradient(closest-side, rgba(130, 162, 222, 0.13) 50%, rgba(130, 162, 222, 0.115) 56%, rgba(130, 162, 222, 0.075) 65%, rgba(130, 162, 222, 0.04) 75%, rgba(130, 162, 222, 0.016) 86%, rgba(130, 162, 222, 0.004) 95%, transparent);
+    background: radial-gradient(closest-side, rgba(130, 162, 222, 0.104) 50%, rgba(130, 162, 222, 0.092) 56%, rgba(130, 162, 222, 0.06) 65%, rgba(130, 162, 222, 0.032) 75%, rgba(130, 162, 222, 0.013) 86%, rgba(130, 162, 222, 0.003) 95%, transparent);
     pointer-events: none;
 }
 
