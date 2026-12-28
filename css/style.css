@@ -563,17 +563,36 @@ header {
 
 .photo-view button {
     position: fixed;
-    top: 1rem;
-    right: 1rem;
     width: 3rem;
     height: 3rem;
     border: none;
     border-radius: 50%;
-    background: rgba(151, 151, 151, 0.4);
+    background: rgba(60, 64, 74, 0.75);
     color: #fff;
     font-size: 1.75rem;
     line-height: 1;
     cursor: pointer;
+}
+
+.photo-view button:hover {
+    background: rgba(100, 106, 120, 0.9);
+}
+
+.photo-close {
+    top: 1rem;
+    right: 1rem;
+}
+
+.photo-prev, .photo-next {
+    top: calc(50% - 1.5rem);
+}
+
+.photo-prev {
+    left: 1rem;
+}
+
+.photo-next {
+    right: 1rem;
 }
 
 /* Footer */
@@ -613,6 +632,12 @@ footer {
 
     .bg-code-image-sect, .hero-cube {
         display: none;
+    }
+
+    /* Below the photo instead of on top of it */
+    .photo-prev, .photo-next {
+        top: auto;
+        bottom: 2rem;
     }
 }
 
