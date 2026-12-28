@@ -195,7 +195,7 @@ header {
 .prog-lang-wrapper {
     margin-top: 4rem;
     display: flex;
-    gap: 2rem;
+    gap: .85rem;
 }
 
 .prog-lang-tag {
