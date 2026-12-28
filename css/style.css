@@ -395,6 +395,39 @@ header {
     transform: scale(0.98);
 }
 
+/* Featured Photos: one large photo with two small ones next to it */
+
+.photos-sect {
+    margin-top: 7rem;
+    margin-right: 92px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.photo-grid a:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.photo-grid img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    opacity: 0.85;
+    transition: opacity .3s ease-out;
+}
+
+.photo-grid a:hover img {
+    opacity: 1;
+}
+
 /* Skillset */
 
 .skills-sect {
@@ -675,7 +708,7 @@ footer {
         padding-right: 2rem;
     }
 
-    .projects-sect, .skills-sect, .about-sect, .contact-sect, .gallery-sect {
+    .projects-sect, .photos-sect, .skills-sect, .about-sect, .contact-sect, .gallery-sect {
         margin-right: 0;
         scroll-margin-top: 6rem;
     }
@@ -742,6 +775,15 @@ footer {
 
     .proj-cards-grid, .info-cards-two {
         grid-template-columns: 1fr;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .photo-grid a:first-child {
+        grid-row: auto;
     }
 
     .proj-text-sect h3 {
