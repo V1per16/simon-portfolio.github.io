@@ -145,6 +145,7 @@ img {
 .content {
     flex: 1;
     min-width: 0;
+    overflow-x: clip;
     padding-left: calc(150px + 3rem);
 
     background: linear-gradient(to bottom, var(--color-bg), var(--color-surface));
@@ -223,7 +224,7 @@ header {
     transform: scale(1.02);
 }
 
-.bg-code-image-sect {
+.hero-screens {
     position: absolute;
     bottom: 3rem;
     right: 1rem;
@@ -232,12 +233,12 @@ header {
     transition: transform .5s ease-out, opacity .5s ease-out;
 }
 
-.bg-code-image-sect:hover {
+.hero-screens:hover {
     transform: rotate3d(1, -1, 0, 45deg);
     opacity: 0.6;
 }
 
-.bg-code-image-sect img {
+.hero-screens img {
     width: min(45rem, 55vw);
     border-radius: 20px;
 }
@@ -299,6 +300,33 @@ header {
 .hero-plane img {
     display: block;
     width: min(52rem, 52vw);
+}
+
+/* Home: full moon with a plane, one of the gallery photos. Screen makes its black sky invisible */
+
+.hero-moon {
+    position: absolute;
+    right: 2rem;
+    bottom: 5vh;
+    width: min(clamp(15rem, 100vw - 47rem, 41rem), 78vh);
+}
+
+/* Soft light around the moon */
+.hero-moon::before {
+    content: "";
+    position: absolute;
+    inset: -15%;
+    background: radial-gradient(closest-side, rgba(130, 162, 222, 0.13) 50%, rgba(130, 162, 222, 0.115) 56%, rgba(130, 162, 222, 0.075) 65%, rgba(130, 162, 222, 0.04) 75%, rgba(130, 162, 222, 0.016) 86%, rgba(130, 162, 222, 0.004) 95%, transparent);
+    pointer-events: none;
+}
+
+.hero-moon img {
+    position: relative;
+    mix-blend-mode: screen;
+    opacity: 0.85; /* brightness of the moon */
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 /* Featured Projects */
@@ -708,7 +736,7 @@ footer {
         scroll-margin-top: 6rem;
     }
 
-    .bg-code-image-sect, .hero-plane {
+    .hero-screens, .hero-moon, .hero-plane {
         display: none;
     }
 
