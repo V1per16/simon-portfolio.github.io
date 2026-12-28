@@ -8,8 +8,8 @@ html {
 }
 
 :root {
-  --color-bg: #0f1115;
-  --color-surface: #161a22;
+  --color-bg: #14171d;
+  --color-surface: #1b202a;
   --color-border: #222633;
 
   --color-text-primary: #e6e6e6;
@@ -202,8 +202,8 @@ header {
     align-items: center;
     padding: 6px 12px;
     border-radius: 999px;
-    background: linear-gradient(0deg, #1a1a1a, #1e1e1e);
-    border: 1px solid #292929;
+    background: linear-gradient(0deg, #1c2029, #20252e);
+    border: 1px solid #303641;
     color: #dadada;
     font-size: 0.9rem;
     font-weight: 500;
@@ -218,8 +218,8 @@ header {
 }
 
 .prog-lang-tag:hover {
-    background: linear-gradient(0deg, #1c1c1c, #202020);
-    border-color: #2b2b2b;
+    background: linear-gradient(0deg, #1f232d, #232832);
+    border-color: #353b47;
     transform: scale(1.02);
 }
 
@@ -449,7 +449,7 @@ header {
     align-items: center;
     justify-content: center;
 
-    background: linear-gradient(0deg, #1d1d1d, #1f1f1f);
+    background: linear-gradient(0deg, #20252f, #232833);
 
     border-radius: 15px;
     border-style: solid;
@@ -460,7 +460,7 @@ header {
 }
 
 .skill-card:hover {
-    background: linear-gradient(0deg, #1f1f1f, #222222);
+    background: linear-gradient(0deg, #232833, #262c37);
     transform: scale(1.02);
 }
 
