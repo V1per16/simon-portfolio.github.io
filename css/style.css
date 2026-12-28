@@ -286,25 +286,25 @@ header {
 .hero-stack img:nth-child(2) { top: 17%; right: 17%; }
 .hero-stack img:nth-child(3) { top: 34%; right: 34%; }
 
-/* About me: Rubik's Cube */
+/* About me: airplane cut out of one of the gallery photos */
 
-.hero-cube {
+.hero-plane {
     position: absolute;
-    right: 8rem;
-    bottom: 3rem;
-    transform: rotate(-12deg);
-    opacity: 0.4;
+    right: 2rem;
+    bottom: 18vh;
+    transform: rotate(-8deg);
+    opacity: 0.6;
     transition: transform .5s ease-out, opacity .5s ease-out;
 }
 
-.hero-cube:hover {
-    transform: rotate(-6deg);
-    opacity: 0.6;
+.hero-plane:hover {
+    transform: translate(12px, -8px) rotate(-10deg);
+    opacity: 0.85;
 }
 
-.hero-cube img {
+.hero-plane img {
     display: block;
-    width: min(24rem, 36vw, 48vh);
+    width: min(52rem, 52vw);
 }
 
 /* Featured Projects */
@@ -681,7 +681,7 @@ footer {
         scroll-margin-top: 6rem;
     }
 
-    .bg-code-image-sect, .hero-cube {
+    .bg-code-image-sect, .hero-plane {
         display: none;
     }
 
