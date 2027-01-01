@@ -118,25 +118,48 @@ img {
 .navbar {
     position: absolute;
     display: flex;
+    gap: 2px;
     top: 1rem;
-    width: 90%;
-    align-items: center;
-    justify-content: space-evenly;
-    background-color: rgba(151, 151, 151, 0.695);
+    box-sizing: border-box;
+    width: calc(100% - 2rem);
+    max-width: 30rem;
+    padding: 5px;
+    /* Dark enough to keep the white icons readable on top of bright photos */
+    background-color: rgba(34, 38, 51, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 20px;
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Equally wide, so there are no gaps between them that don't react to a tap */
+.navbar a {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    border-radius: 14px;
+    transition: background-color .3s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .navbar_icon {
-    vertical-align: middle;
     width: 28px;
-    padding: 1rem;
 }
 
 .navbar a[aria-current="page"] {
-    background-color: rgba(15, 17, 21, 0.45);
-    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+@media (hover: hover) {
+    .navbar a:not([aria-current="page"]):hover {
+        background-color: rgba(255, 255, 255, 0.07);
+    }
+}
+
+.navbar a:not([aria-current="page"]):active {
+    background-color: rgba(255, 255, 255, 0.14);
 }
 
 /* ---------------------------------------------------- */
@@ -839,7 +862,7 @@ footer {
         scroll-behavior: auto;
     }
 
-    .sidebar, .sidebar_label {
+    .sidebar, .sidebar_label, .navbar a {
         transition: none;
     }
 }
