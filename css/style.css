@@ -40,6 +40,66 @@ img {
 }
 
 /* ---------------------------------------------------- */
+/* Page changes: the old page softly turns into the new one. Older browsers just switch.
+   Switched on by the <style> in every page's head, here the browser would sometimes see it too late */
+
+::view-transition {
+    background-color: var(--color-bg);
+    /* the page already reacts to the mouse and to taps while it fades in */
+    pointer-events: none;
+}
+
+::view-transition-group(*) {
+    animation-duration: .35s;
+    animation-timing-function: cubic-bezier(.3, 0, .1, 1);
+}
+
+::view-transition-old(*), ::view-transition-new(*) {
+    animation-duration: .35s;
+}
+
+::view-transition-old(root) {
+    animation-name: page-out;
+}
+
+::view-transition-new(root) {
+    animation-name: page-in;
+}
+
+@keyframes page-out {
+    to { opacity: 0; transform: scale(1.02); }
+}
+
+@keyframes page-in {
+    from { opacity: 0; transform: scale(.98); }
+}
+
+/* Both menus stay in place while the page behind them changes */
+.sidebar {
+    view-transition-name: sidebar;
+}
+
+.navbar {
+    view-transition-name: navbar;
+}
+
+/* Keeps the labels from being squeezed when the menu is open on only one of the pages */
+::view-transition-old(sidebar), ::view-transition-new(sidebar) {
+    width: auto;
+}
+
+/* Loads the filled icons early, so that the next page's icon is there right away */
+.page-wrapper {
+    background:
+        url("../images/icons-white/home-filled-100.svg"),
+        url("../images/icons-white/folder-filled-100.svg"),
+        url("../images/icons-white/image-filled-100.svg"),
+        url("../images/icons-white/account-filled-100.svg"),
+        url("../images/icons-white/mail-filled-100.svg");
+    background-size: 0 0;
+}
+
+/* ---------------------------------------------------- */
 /* Navigation */
 
 /* Shows only the icons, the labels fade in next to them on hover */
@@ -109,7 +169,7 @@ img {
     align-items: center;
     justify-content: center;
     position: fixed;
-    top: 0;
+    bottom: 0;
     left: 0;
     width: 100%;
     z-index: 100;
@@ -118,25 +178,55 @@ img {
 .navbar {
     position: absolute;
     display: flex;
-    top: 1rem;
-    width: 90%;
-    align-items: center;
-    justify-content: space-evenly;
-    background-color: rgba(151, 151, 151, 0.695);
+    gap: 2px;
+    bottom: 1rem;
+    box-sizing: border-box;
+    width: calc(100% - 2rem);
+    max-width: 30rem;
+    padding: 5px;
+    /* Dark enough to keep the white icons readable on top of bright photos */
+    background-color: rgba(34, 38, 51, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 20px;
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Equally wide, so there are no gaps between them that don't react to a tap */
+.navbar a {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    border-radius: 14px;
+    transition: background-color .3s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .navbar_icon {
-    vertical-align: middle;
     width: 28px;
-    padding: 1rem;
 }
 
-.navbar a[aria-current="page"] {
-    background-color: rgba(15, 17, 21, 0.45);
-    border-radius: 20px;
+/* The pill behind the current page's icon. Its name makes it slide over when the page changes */
+.navbar a[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.14);
+    view-transition-name: nav-pill;
+}
+
+@media (hover: hover) {
+    .navbar a:not([aria-current="page"]):hover {
+        background-color: rgba(255, 255, 255, 0.07);
+    }
+}
+
+.navbar a:not([aria-current="page"]):active {
+    background-color: rgba(255, 255, 255, 0.14);
 }
 
 /* ---------------------------------------------------- */
@@ -740,14 +830,112 @@ footer {
         padding-right: 2rem;
     }
 
+    header {
+        padding-top: 6rem;
+        height: calc(100vh - 6rem);
+        height: calc(100svh - 6rem);
+    }
+
+    .header-short {
+        height: auto;
+    }
+
+    /* Above the navbar */
+    .arrow-down-wrapper {
+        bottom: 6rem;
+    }
+
+    footer {
+        margin-bottom: 7rem;
+    }
+
     .projects-sect, .photos-sect, .skills-sect, .about-sect, .contact-sect, .gallery-sect {
         margin-right: 0;
-        scroll-margin-top: 6rem;
+        scroll-margin-top: 2rem;
+    }
+
+    /* The pictures at the top fill the room that is left between the text and the navbar */
+
+    header:not(.header-short) {
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        height: 100vh;
+        height: 100svh;
+        padding-bottom: 6rem;
     }
 
     .hero-screens, .hero-moon, .hero-plane {
-        display: none;
+        position: relative;
+        inset: auto;
+        flex: 1;
+        min-height: 0;
+        width: auto;
+        /* cqw and cqh below are percentages of this free room */
+        container-type: size;
     }
+
+    /* Blends the whole picture, because a size container can't blend only its image */
+    .hero-moon {
+        --moon-size: min(92cqw, 98cqh, 34rem);
+        mix-blend-mode: screen;
+    }
+
+    .hero-moon img, .hero-moon::before {
+        position: absolute;
+        inset: 50% auto auto 54%;
+        width: var(--moon-size);
+        transform: translate(-50%, -50%);
+    }
+
+    .hero-moon::before {
+        width: calc(var(--moon-size) * 1.3);
+        aspect-ratio: 1;
+    }
+
+    .hero-plane, .hero-plane:hover {
+        opacity: 0.85;
+        transform: none;
+    }
+
+    .hero-plane img {
+        position: absolute;
+        top: 46%;
+        left: 50%;
+        width: min(100cqw + 1.25rem, 40rem);
+        transform: translate(-50%, -50%) rotate(8deg);
+    }
+
+    /* Soft light behind the plane, like the one around the moon */
+    .hero-plane::before {
+        content: "";
+        position: absolute;
+        top: 46%;
+        left: 50%;
+        width: min(135cqw, 120cqh, 52rem);
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(closest-side, rgba(130, 162, 222, 0.17), rgba(130, 162, 222, 0.13) 30%, rgba(130, 162, 222, 0.06) 60%, rgba(130, 162, 222, 0.015) 85%, transparent);
+        pointer-events: none;
+    }
+
+    /* Steeper than on large screens, so that the three screenshots use the height */
+    .hero-stack, .hero-stack:hover {
+        --shot: min(76cqw, 58cqh, 30rem);
+        aspect-ratio: auto;
+        opacity: 0.6;
+        transform: none;
+    }
+
+    .hero-stack img {
+        width: var(--shot);
+        border-radius: 14px;
+        transform: translate(-50%, -50%) rotate3d(1, -1, 0, 35deg);
+    }
+
+    .hero-stack img:nth-child(1) { inset: calc(47% - var(--shot) * .42) auto auto calc(52% + var(--shot) * .12); }
+    .hero-stack img:nth-child(2) { inset: 47% auto auto 52%; }
+    .hero-stack img:nth-child(3) { inset: calc(47% + var(--shot) * .42) auto auto calc(52% - var(--shot) * .12); }
 
     .picture-card {
         min-height: 0;
@@ -768,6 +956,19 @@ footer {
     }
 }
 
+/* Phones held sideways: no room for the arrow and the pictures */
+@media screen and (max-width: 900px) and (max-height: 500px) {
+    header:not(.header-short) {
+        height: auto;
+        padding-bottom: 0;
+        margin-bottom: 4rem;
+    }
+
+    .arrow-down-wrapper, .hero-screens, .hero-moon, .hero-plane {
+        display: none;
+    }
+}
+
 @media screen and (max-width: 650px) {
     .content {
         padding-left: 1rem;
@@ -775,13 +976,9 @@ footer {
     }
 
     header {
-        padding-top: 8rem;
-        height: calc(100vh - 8rem);
-        height: calc(100svh - 8rem);
-    }
-
-    .header-short {
-        height: auto;
+        padding-top: 4rem;
+        height: calc(100vh - 4rem);
+        height: calc(100svh - 4rem);
     }
 
     .title-wrapper h1 {
@@ -839,7 +1036,7 @@ footer {
         scroll-behavior: auto;
     }
 
-    .sidebar, .sidebar_label {
+    .sidebar, .sidebar_label, .navbar a {
         transition: none;
     }
 }
